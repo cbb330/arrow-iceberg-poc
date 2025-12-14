@@ -1,0 +1,41 @@
+[package]
+name = "arrow_iceberg_flight_arrow55"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+anyhow = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
+tokio-stream = "0.1"
+# Keep tonic version aligned with arrow-flight 55 (tonic 0.12.x) to avoid duplicate tonic types.
+tonic = { version = "0.12.3", default-features = false, features = ["transport", "codegen", "prost"] }
+futures = "0.3"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+uuid = { version = "1", features = ["v4"] }
+log = "0.4"
+env_logger = "0.11"
+parking_lot = "0.12"
+
+# Arrow / Flight stack pinned to the iceberg-datafusion + DataFusion ecosystem (Arrow 55.1.x)
+# Keep these aligned to avoid duplicate Arrow crates/types.
+arrow = "55.1.0"
+arrow-flight = "55.1.0"
+parquet = "55.1.0"
+
+# Iceberg + DataFusion integration at Arrow 55
+iceberg = "0.7.0"
+iceberg-datafusion = "0.7.0"
+iceberg-catalog-sql = "0.7.0"
+sqlx = { version = "0.8.6", features = ["runtime-tokio", "sqlite"] }
+
+# DataFusion (used experimentally to control file scan partitioning / splitting)
+datafusion = { version = "48.0.1", features = ["parquet"] }
+datafusion-datasource = "48.0.1"
+datafusion-datasource-parquet = "48.0.1"
+datafusion-execution = "48.0.1"
+datafusion-physical-plan = "48.0.1"
+object_store = "0.12.0"
+chrono = "0.4.41"
+
+
